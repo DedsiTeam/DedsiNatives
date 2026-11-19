@@ -135,7 +135,7 @@ namespace DedsiNative.Products;
 /// <summary>
 /// 产品仓储，提供产品聚合根的持久化操作。
 /// </summary>
-public interface IProductRepository : IDedsiCqrsRepository<Product, string>;
+public interface IProductRepository : IDedsiRepository<Product, string>;
 
 /// <summary>
 /// 产品分页查询条件。

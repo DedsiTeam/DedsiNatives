@@ -1,10 +1,10 @@
 # DedsiNative 解决方案
 
-基于 .NET 10、ABP Framework、FastEndpoints 和 PostgreSQL 的 Clean Architecture 解决方案模板。
+基于 .NET 11、ABP Framework、FastEndpoints 和 PostgreSQL 的 Clean Architecture 解决方案模板。
 
 ## 技术栈
 
-- **后端**：.NET 10、ABP Framework、FastEndpoints、EF Core、PostgreSQL
+- **后端**：.NET 11、ABP Framework、FastEndpoints、EF Core、PostgreSQL
 - **服务编排**：.NET Aspire (`src/dotnet/asipres/DedsiNative.AppHost`)
 - **前端**：React 19、TypeScript、Vite、Ant Design (`src/react-admin/`)
 

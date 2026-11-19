@@ -8,4 +8,4 @@ namespace DedsiNative.EntityFrameworkCore.Repositories;
 /// 组织机构聚合仓储的 EF Core 实现。
 /// </summary>
 public sealed class OrganizationRepository(IDbContextProvider<DedsiNativeDbContext> dbContextProvider)
-    : DedsiDddEfCoreRepository<DedsiNativeDbContext, Organization, string>(dbContextProvider), IOrganizationRepository;
+    : DedsiEfCoreRepository<DedsiNativeDbContext, Organization, string>(dbContextProvider), IOrganizationRepository;

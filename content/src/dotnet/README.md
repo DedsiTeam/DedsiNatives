@@ -48,12 +48,17 @@ dotnet ef database update \
 
 | 技术 | 版本 | 说明 |
 |------|------|------|
-| [ABP Framework](https://abp.io) | 10.5.0 | 模块化 DDD 基础框架 |
-| [FastEndpoints](https://fast-endpoints.com) | 8.2.0 | 高性能 API 端点框架 |
-| [PostgreSQL (Npgsql)](https://www.npgsql.org) | 10.0.3 | 数据库提供程序 |
-| [Serilog](https://serilog.net) | 10.0.0 | 结构化日志 |
-| [.NET Aspire](https://aspire.dev) | 13.5.4 | 服务编排、开发期链路与指标 |
+| .NET | 11.0（SDK 11.0.100 起） | 后端运行时与构建工具 |
+| [ABP Framework](https://abp.io) | 11.0.0 | 模块化 DDD 基础框架 |
+| Dedsi.CleanArchitecture | 11.0.0 | 领域、基础设施与 HTTP API 基类 |
+| [FastEndpoints](https://fast-endpoints.com) | 9.0.0 | 高性能 API 端点框架 |
+| EF Core | 11.0.0 | 对象关系映射 |
+| [Npgsql.EntityFrameworkCore.PostgreSQL](https://www.npgsql.org/efcore/) | 11.0.0-rc.3 | ABP 11.0.0 引入的 PostgreSQL 提供程序 |
+| [Serilog.AspNetCore](https://serilog.net) | 11.0.0 | 结构化日志 |
+| [Aspire](https://aspire.dev) | 17.0.0 | 服务编排、开发期链路与指标 |
 | [Seq](https://datalust.co/seq) | Aspire 集成 | 持久化结构化日志查询 |
+
+Npgsql 提供程序 11.0.0-rc.3 的依赖声明锁定 EF Core 11 RC3，使用 EF Core 11.0.0 正式版还原时会出现 `NU1608`。
 
 ## 项目结构
 

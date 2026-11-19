@@ -7,7 +7,7 @@ namespace DedsiNative.EntityFrameworkCore.Repositories;
 /// {{Name}} 聚合仓储的 EF Core 实现。
 /// </summary>
 public sealed class {{Name}}Repository(IDbContextProvider<DedsiNativeDbContext> dbContextProvider)
-    : DedsiDddEfCoreRepository<DedsiNativeDbContext, {{Name}}, {{KeyType}}>(dbContextProvider),
+    : DedsiEfCoreRepository<DedsiNativeDbContext, {{Name}}, {{KeyType}}>(dbContextProvider),
       I{{Name}}Repository
 {
     /// <inheritdoc />

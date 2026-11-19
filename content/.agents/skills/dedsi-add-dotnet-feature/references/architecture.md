@@ -2,7 +2,7 @@
 
 ## 技术基线
 
-- 使用 .NET 10、C# 最新语言版本和可空引用类型。
+- 使用 .NET 11、C# 最新语言版本和可空引用类型。
 - 使用 ABP 模块组织依赖注入和应用初始化。
 - 使用 FastEndpoints 暴露 HTTP API。
 - 使用 EF Core 10 与 PostgreSQL 持久化数据。

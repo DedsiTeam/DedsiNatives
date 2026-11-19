@@ -122,7 +122,7 @@ namespace DedsiNative.EntityFrameworkCore.Repositories;
 /// <param name="dbContextProvider">产品数据库上下文提供者。</param>
 public sealed class ProductRepository(
     IDbContextProvider<DedsiNativeDbContext> dbContextProvider)
-    : DedsiDddEfCoreRepository<DedsiNativeDbContext, Product, string>(
+    : DedsiEfCoreRepository<DedsiNativeDbContext, Product, string>(
         dbContextProvider),
       IProductRepository;
 ```

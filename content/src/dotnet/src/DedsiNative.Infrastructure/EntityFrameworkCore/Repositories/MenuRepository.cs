@@ -8,4 +8,4 @@ namespace DedsiNative.EntityFrameworkCore.Repositories;
 /// 菜单聚合仓储的 EF Core 实现。
 /// </summary>
 public sealed class MenuRepository(IDbContextProvider<DedsiNativeDbContext> dbContextProvider)
-    : DedsiDddEfCoreRepository<DedsiNativeDbContext, Menu, string>(dbContextProvider), IMenuRepository;
+    : DedsiEfCoreRepository<DedsiNativeDbContext, Menu, string>(dbContextProvider), IMenuRepository;

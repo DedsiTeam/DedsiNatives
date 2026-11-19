@@ -27,7 +27,7 @@ Repository 负责完整聚合的加载以及创建、修改和删除。修改或
 /// <summary>
 /// 产品聚合仓储，提供产品的持久化操作。
 /// </summary>
-public interface IProductRepository : IDedsiCqrsRepository<Product, string>;
+public interface IProductRepository : IDedsiRepository<Product, string>;
 ```
 
 在 Infrastructure 实现：
@@ -39,7 +39,7 @@ public interface IProductRepository : IDedsiCqrsRepository<Product, string>;
 /// <param name="dbContextProvider">用于获取产品数据库上下文的提供者。</param>
 public sealed class ProductRepository(
     IDbContextProvider<DedsiNativeDbContext> dbContextProvider)
-    : DedsiDddEfCoreRepository<DedsiNativeDbContext, Product, string>(dbContextProvider),
+    : DedsiEfCoreRepository<DedsiNativeDbContext, Product, string>(dbContextProvider),
       IProductRepository;
 ```
 

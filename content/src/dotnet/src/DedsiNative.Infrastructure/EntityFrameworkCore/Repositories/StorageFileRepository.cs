@@ -8,4 +8,4 @@ namespace DedsiNative.EntityFrameworkCore.Repositories;
 /// 文件与对象存储聚合仓储的 EF Core 实现。
 /// </summary>
 public sealed class StorageFileRepository(IDbContextProvider<DedsiNativeDbContext> dbContextProvider)
-    : DedsiDddEfCoreRepository<DedsiNativeDbContext, StorageFile, string>(dbContextProvider), IStorageFileRepository;
+    : DedsiEfCoreRepository<DedsiNativeDbContext, StorageFile, string>(dbContextProvider), IStorageFileRepository;

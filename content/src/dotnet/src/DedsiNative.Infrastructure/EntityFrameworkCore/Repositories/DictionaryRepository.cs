@@ -10,6 +10,6 @@ namespace DedsiNative.EntityFrameworkCore.Repositories;
 /// <param name="dbContextProvider">数据库上下文提供者。</param>
 public sealed class DictionaryRepository(
     IDbContextProvider<DedsiNativeDbContext> dbContextProvider)
-    : DedsiDddEfCoreRepository<DedsiNativeDbContext, Dictionary, string>(
+    : DedsiEfCoreRepository<DedsiNativeDbContext, Dictionary, string>(
         dbContextProvider),
       IDictionaryRepository;

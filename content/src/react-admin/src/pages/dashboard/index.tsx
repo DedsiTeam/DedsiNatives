@@ -329,7 +329,7 @@ export const Dashboard: React.FC = () => {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <Space>
                   <CheckCircleFilled style={{ color: '#52c41a' }} />
-                  <Text strong>.NET 10 Web Host (FastEndpoints)</Text>
+                  <Text strong>.NET 11 Web Host (FastEndpoints)</Text>
                 </Space>
                 <span className={`${styles.healthBadge} ${styles.healthBadgeOnline}`}>
                   <span className={styles.statusDot} /> 正常运行
