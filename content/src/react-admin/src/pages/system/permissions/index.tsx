@@ -220,7 +220,7 @@ export default function PermissionManagement() {
     {
       title: '权限标识与名称',
       key: 'name',
-      width: 240,
+      width: 200,
       render: (_, record) => (
         <div className={styles.cellWrapper}>
           <div className={styles.cellInfo}>
@@ -241,7 +241,7 @@ export default function PermissionManagement() {
       title: '所属系统',
       dataIndex: 'systemName',
       key: 'systemName',
-      width: 160,
+      width: 144,
       render: (sysName: string) => (
         <Tag color="purple" style={{ borderRadius: 10 }}>
           {sysName}
@@ -250,6 +250,7 @@ export default function PermissionManagement() {
     },
     {
       title: '权限说明',
+      width: 228,
       dataIndex: 'description',
       key: 'description',
       render: (value: string | null) =>
@@ -265,7 +266,7 @@ export default function PermissionManagement() {
       title: '启用状态',
       dataIndex: 'isEnabled',
       key: 'isEnabled',
-      width: 160,
+      width: 100,
       render: (isEnabled: boolean, record) => (
         <Space size={8}>
           <Switch
@@ -384,7 +385,7 @@ export default function PermissionManagement() {
         loading={loading}
         pagination={pagination}
         emptyText="暂无权限数据"
-        scroll={{ x: 980 }}
+        scroll={{ x: 1160 }}
       />
 
       {/* 3. 新增 / 编辑权限弹窗 Modal */}

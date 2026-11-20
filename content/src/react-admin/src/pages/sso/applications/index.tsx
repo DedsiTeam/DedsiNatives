@@ -211,7 +211,7 @@ export default function SsoApplications() {
     {
       title: '客户端标识与名称',
       key: 'clientInfo',
-      width: 280,
+      width: 216,
       render: (_, record) => (
         <Space direction="vertical" size={2}>
           <Text strong style={{ color: 'var(--color-title)', fontSize: 14 }}>
@@ -225,7 +225,7 @@ export default function SsoApplications() {
       title: '客户端类型',
       dataIndex: 'clientType',
       key: 'clientType',
-      width: 140,
+      width: 116,
       render: (val) =>
         val === 'confidential' ? (
           <Tag color="purple">Confidential (机密)</Tag>
@@ -237,13 +237,14 @@ export default function SsoApplications() {
       title: '授权确认模式',
       dataIndex: 'consentType',
       key: 'consentType',
-      width: 130,
+      width: 116,
       render: (val) => (
         <Tag color={val === 'explicit' ? 'blue' : 'default'}>{val ?? 'explicit'}</Tag>
       ),
     },
     {
       title: '重定向地址 (RedirectUris)',
+      width: 288,
       dataIndex: 'redirectUris',
       key: 'redirectUris',
       render: (uris: string[]) => (
@@ -332,7 +333,7 @@ export default function SsoApplications() {
         loading={loading}
         pagination={pagination}
         emptyText="暂无客户端应用数据"
-        scroll={{ x: 900 }}
+        scroll={{ x: 1040 }}
       />
 
       {/* 3. 新建 / 编辑客户端弹窗 Modal */}

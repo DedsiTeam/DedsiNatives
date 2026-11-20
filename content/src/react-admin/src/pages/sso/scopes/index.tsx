@@ -118,18 +118,19 @@ export default function SsoScopes() {
       title: '作用域名称 (Name)',
       dataIndex: 'name',
       key: 'name',
-      width: 200,
+      width: 172,
       render: (val) => <Tag color="blue" style={{ fontSize: 13, padding: '2px 8px' }}>{val}</Tag>,
     },
     {
       title: '显示名称',
       dataIndex: 'displayName',
       key: 'displayName',
-      width: 200,
+      width: 144,
       render: (val) => <Text strong style={{ color: 'var(--color-title)' }}>{val ?? '-'}</Text>,
     },
     {
       title: '描述说明',
+      width: 224,
       dataIndex: 'description',
       key: 'description',
       ellipsis: true,
@@ -137,6 +138,7 @@ export default function SsoScopes() {
     },
     {
       title: '关联目标资源 (Resources)',
+      width: 220,
       dataIndex: 'resources',
       key: 'resources',
       render: (res: string[]) => (
@@ -208,7 +210,7 @@ export default function SsoScopes() {
         loading={loading}
         pagination={pagination}
         emptyText="暂无作用域数据"
-        scroll={{ x: 750 }}
+        scroll={{ x: 920 }}
       />
 
       {/* 3. 作用域 新建 / 编辑 Modal */}

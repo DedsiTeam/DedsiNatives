@@ -245,15 +245,15 @@ export default function DictionaryManagement() {
       title: '字典分组',
       dataIndex: 'name',
       key: 'name',
-      width: 300,
+      width: 200,
       render: (value: string) => <Typography.Text strong>{value}</Typography.Text>,
     },
-    { title: '所属系统', dataIndex: 'systemName', key: 'systemName', width: 220 },
+    { title: '所属系统', dataIndex: 'systemName', key: 'systemName', width: 164 },
     {
       title: '字典项',
       dataIndex: 'itemCount',
       key: 'itemCount',
-      width: 110,
+      width: 88,
       render: (count: number) => <Tag color="blue">{count} 项</Tag>,
     },
     {
@@ -277,6 +277,7 @@ export default function DictionaryManagement() {
   const itemColumns: TableProps<DictionaryItemResultDto>['columns'] = [
     {
       title: '名称 / 编码',
+      width: 270,
       key: 'identity',
       render: (_, item) => (
         <div className={styles.itemIdentity}>
@@ -361,7 +362,7 @@ export default function DictionaryManagement() {
         loading={loading}
         pagination={pagination}
         emptyText="暂无字典分组"
-        scroll={{ x: 760 }}
+        scroll={{ x: 672 }}
       />
 
       {/* 3. 新增 / 编辑字典分组弹窗 */}

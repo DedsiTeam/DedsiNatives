@@ -4,7 +4,7 @@
 
 ```text
 DedsiNative.Endpoints/
-└── ProductEndpoints/
+└── Endpoints/ProductEndpoints/
     ├── CreateProductEndpoint.cs
     ├── GetProductEndpoint.cs
     ├── UpdateProductEndpoint.cs
@@ -12,56 +12,13 @@ DedsiNative.Endpoints/
     └── PagedProductEndpoint.cs
 ```
 
-一个 Endpoint 文件默认共置它自己的 DTO：
-
-```csharp
-/// <summary>
-/// 创建产品的请求参数。
-/// </summary>
-/// <param name="Name">产品名称，不能为空。</param>
-public sealed record CreateProductRequest(string Name);
-
-/// <summary>
-/// 创建产品的响应。
-/// </summary>
-/// <param name="Id">新产品的唯一标识。</param>
-public sealed record CreateProductResponse(string Id);
-
-/// <summary>
-/// 创建产品端点，负责接收请求并调用领域仓储完成持久化。
-/// </summary>
-public sealed class CreateProductEndpoint(IProductRepository productRepository)
-    : Endpoint<CreateProductRequest, CreateProductResponse>
-{
-    /// <summary>
-    /// 配置创建产品接口的路由和 HTTP 方法。
-    /// </summary>
-    public override void Configure()
-    {
-        Post("/api/product/create");
-    }
-
-    /// <summary>
-    /// 创建产品并返回生成的领域标识。
-    /// </summary>
-    /// <param name="req">创建产品的请求参数。</param>
-    /// <param name="ct">用于取消异步操作的令牌。</param>
-    public override async Task HandleAsync(CreateProductRequest req, CancellationToken ct)
-    {
-        var domainId = Ulid.NewUlid().ToString();
-        var product = new Product(domainId, req.Name);
-
-        await productRepository.InsertAsync(product, true, ct);
-        await Send.OkAsync(new CreateProductResponse(domainId), ct);
-    }
-}
-```
+单个 Endpoint 的请求、响应和处理方法可以放在同一文件。字典创建端点同时演示相对路由、创建权限和带 `id` 的响应。[CreateDictionaryEndpoint](../../../../src/dotnet/src/DedsiNative.Endpoints/Endpoints/DictionaryEndpoints/CreateDictionaryEndpoint.cs)
 
 ## 共置规则
 
 - Request、Response 和 Endpoint 必须位于同一个功能目录。
 - 默认将一个 Endpoint 的 Request、Response 和 Endpoint 写在同一个文件，保持阅读路径短。
-- DTO 被多个 Endpoint 复用时，才允许提取到同一功能目录的 `Dtos/` 子目录。
+- 多个 Endpoint 共用的 DTO 可提取到同一功能目录，例如 `DictionaryEndpointDtos.cs`。
 - Validator 只服务一个请求时，优先与 Endpoint 同文件；较大时拆成同目录的 `{Request}Validator.cs`。
 - 不把多个不同 Endpoint 类塞入同一个文件。
 
@@ -85,9 +42,9 @@ public sealed class CreateProductEndpoint(IProductRepository productRepository)
 - 列表、分页、统计、导出和 DTO 投影在 Core 定义 `I{Feature}Query`，在 Infrastructure 实现查询和 EF Core 投影。
 - 分页 Query 使用 `WhereIf` 逐项组合可选筛选条件。
 - Endpoint 只负责接收查询参数、调用仓储或查询服务并发送响应。
-- Query 实现必须通过主构造函数注入对应的 DbContext 接口（本项目为 `IDedsiNativeDbContext`），禁止注入具体的 `DedsiNativeDbContext`。
+- Query 实现必须通过主构造函数注入 `DedsiNativeDbContext`。
 - Query 默认使用 `AsNoTracking()`，在数据库端完成筛选、排序、分页、统计和 DTO 投影，且不返回实体、聚合根或 `IQueryable`。
-- 先完成过滤再统计总数；非导出模式才应用排序和分页。
+- 先过滤并统计总数，再按稳定顺序投影。导出时保留排序，跳过分页。
 - 对每一个筛选字段检查对应实体属性，禁止复制粘贴后保留错误属性。
 
 ## 写入

@@ -1,6 +1,6 @@
 # DedsiNative 项目与 Codex 约束
 
-`content/` 是 NuGet 模板展开后的项目根。Codex Agent 配置位于 `.codex/agents/`，专项 Skill 位于 `.agents/skills/`。处理代码或产品文档前，读取仓库根规则及对应目录规则：
+以下路径均相对于本文件所在目录。Codex Agent 配置位于 `.codex/agents/`，专项 Skill 位于 `.agents/skills/`。处理代码或产品文档前，读取仓库根规则及对应目录规则：
 
 - `src/dotnet/AGENTS.md`：.NET 架构、业务时间、API、注释和验证。
 - `src/react-admin/AGENTS.md`：前端类型、UI、API、北京时间和验证。
@@ -21,12 +21,21 @@
 
 - Core 定义领域模型、Repository/Query 契约；Infrastructure 实现持久化；Endpoints 编排应用与 HTTP；Host 负责启动、认证、日志等；React Admin 的 DTO 与 API Service 位于 `src/apiServices/`。
 - 完整聚合及创建、修改、删除使用 Repository；列表、分页、统计、导出和 DTO 投影使用 Query。Endpoint、应用服务和事件处理器不得直接操作 DbContext。
-- `backend` 只处理 `src/dotnet/**`；`frontend` 只处理 `src/react-admin/**`；`prototype` 只处理可晋级静态前端原型；`product_manager` 只写 `docs/product/**`。各角色遵守 `.codex/agents/` 的路径和权限边界。
-- 用户明确要求实施指定任务后持续完成实现和验证；单纯分析或评审不视为实施授权。全栈任务先固定最小接口契约再协调前后端，主 Agent 负责整合与统一验证。
+- `backend` 只处理 `src/dotnet/**`；`frontend` 只处理 `src/react-admin/**`；`prototype` 只处理可晋级静态前端原型；`product_manager` 只写 `docs/product/**`。角色的工作范围由 `.codex/agents/` 中的指令约定，实际沙箱和审批权限继承父会话。
+
+## 默认实施流程
+
+用户要求新增、修改或修复具体功能时，即已授权该任务的规划、实施和验证。主 Agent 在当前对话中按以下流程连续推进。用户只要求分析、方案或评审时，交付相应结果；用户指定先确认方案时，在该节点等候确认。
+
+1. **计划**：先用一条简短进度消息说明改动范围、负责角色和可观察的验收条件，再直接开始实施。小改动用一句话即可。
+2. **派工**：主 Agent 按任务范围调用对应的编码角色。全栈任务先固定最小接口契约，再让前后端并行处理独立部分。用户明确要求产品工作或原型时才调用相应角色；需要原型评审的页面在确认后交给前端继续实现。单一角色可完成的任务只派给该角色。
+3. **验证与返修**：主 Agent 整合结果，按下节要求及本次验收条件逐项验证。发现失败时，将复现步骤、预期与实际结果交给负责角色修复，再复测失败项及受影响的流程。若同一问题反复出现，先重新诊断；确需用户决定或缺少外部条件时，说明具体阻塞，并继续可独立完成的部分。
+4. **交付**：验收条件验证通过后，报告实际结果并交付用户验收。用户反馈同一任务仍有偏差时，从相应验收项继续返修和复测。
 
 ## 验证与交付
 
 - 后端变更至少运行 `dotnet build src/dotnet/DedsiNative.slnx`，有相关测试时运行聚焦测试。
 - 前端变更从 `src/react-admin` 运行 `bun run build`；存在适用命令时运行聚焦 lint。
 - 全栈契约变更同时验证前后端及关键接口行为；文档或配置变更运行静态检查与 `git diff --check`。
+- 交付时区分编译、服务启动和业务流程验证。联调结果写明实际执行的操作及观察到的结果；仅完成构建时，标明尚未验证的关键交互。
 - 交付时说明改动、验证结果和剩余问题。正式功能的自动化验证不代替用户人工验收；收到当前任务反馈后继续修正和复测。

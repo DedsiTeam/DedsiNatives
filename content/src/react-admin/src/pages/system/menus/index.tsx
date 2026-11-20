@@ -168,18 +168,20 @@ export default function MenuManagement() {
   const menuTypeLabel = (type: MenuType) => (type === 1 ? '目录' : type === 2 ? '页面' : '按钮');
 
   const columns: ColumnsType<MenuResultDto> = [
-    { title: '菜单名称', dataIndex: 'name', key: 'name' },
-    { title: '编码', dataIndex: 'code', key: 'code' },
-    { title: '系统', dataIndex: 'systemName', key: 'systemName' },
-    { title: '类型', dataIndex: 'type', key: 'type', render: menuTypeLabel },
+    { title: '菜单名称', width: 176, dataIndex: 'name', key: 'name' },
+    { title: '编码', width: 172, dataIndex: 'code', key: 'code' },
+    { title: '系统', width: 144, dataIndex: 'systemName', key: 'systemName' },
+    { title: '类型', width: 84, dataIndex: 'type', key: 'type', render: menuTypeLabel },
     {
       title: '状态',
+      width: 84,
       key: 'status',
       render: (_, menu) =>
         menu.isDisabled ? <Tag color="error">禁用</Tag> : <Tag color="success">正常</Tag>,
     },
     {
       title: '操作',
+      width: 200,
       key: 'actions',
       fixed: 'right',
       render: (_, menu) => (

@@ -44,10 +44,8 @@ try {
     const name = basename(path, ".cs").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const constructor = code.match(new RegExp(`\\bclass\\s+${name}\\s*\\((?<parameters>[\\s\\S]*?)\\)\\s*:`));
     if (!constructor) issues.push(`Query 实现必须使用主构造函数：${path}`);
-    else {
-      const parameters = constructor.groups.parameters;
-      if (/\bDedsiNativeDbContext\b/.test(parameters)) issues.push(`Query 实现禁止注入具体 DedsiNativeDbContext：${path}`);
-      if (!/\bI[A-Za-z_]\w*DbContext\s+[A-Za-z_]\w*\b/.test(parameters)) issues.push(`Query 实现的主构造函数必须注入 I...DbContext 接口：${path}`);
+    else if (!/\bDedsiNativeDbContext\s+[A-Za-z_]\w*\b/.test(constructor.groups.parameters)) {
+      issues.push(`Query 主构造函数必须注入 DedsiNativeDbContext：${path}`);
     }
   }
 

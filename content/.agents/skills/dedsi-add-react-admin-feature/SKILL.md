@@ -26,7 +26,7 @@ description: 按 DedsiNative 的 React 19、TypeScript、Vite、Ant Design、Axi
 2. 从真实后端 Endpoint 或 OpenAPI 确认路由、HTTP 方法、请求体、返回体、分页字段和认证要求；禁止根据页面臆造契约。
 3. 在 `src/apiServices/modules/{module}/dtos/` 创建输入与结果 DTO，在模块根目录创建 `{module}.service.ts`，并更新 `src/apiServices/index.ts`。
 4. 在 `src/pages/{area}/{feature}/` 创建 `index.tsx` 与 `index.module.css`。根据功能实现列表、搜索、分页、详情和必要的新增/编辑/删除操作。
-5. 在 `src/router/index.tsx` 注册路由；仅当现有菜单需要展示该功能时更新布局菜单，保持菜单路径与路由一致。
+5. 在 `src/router/index.tsx` 注册路由。新建独立详情或编辑页时，一至两个业务标识优先放在 path（如 `products/:id/edit`），需要分享或恢复的筛选条件可用 query。受保护的管理页通过 `AuthGuard` 校验查看权限，按钮按对应操作权限显示。需要菜单入口时核对后端返回的当前用户菜单及其路径。
 6. 检查请求竞态、重复提交、页码重置、删除末页最后一条数据等边界。
 7. 从 React 根运行 `bun run build`；需要时再运行 `bun run lint`。
 8. 交付时说明新增文件、接口契约来源、验证结果及尚未覆盖的测试。

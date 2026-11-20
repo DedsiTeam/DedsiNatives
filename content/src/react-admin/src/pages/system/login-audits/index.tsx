@@ -138,13 +138,13 @@ export default function LoginAuditManagement() {
       title: '登录时间',
       dataIndex: 'loginTime',
       key: 'loginTime',
-      width: 190,
+      width: 180,
     },
     {
       title: '结果',
       dataIndex: 'result',
       key: 'result',
-      width: 100,
+      width: 84,
       render: (result: LoginResult) => (
         <Tag
           color={result === LoginResult.Success ? 'success' : 'error'}
@@ -164,7 +164,7 @@ export default function LoginAuditManagement() {
     {
       title: '账号 / 用户名',
       key: 'identity',
-      width: 210,
+      width: 170,
       render: (_, record) => (
         <div className={styles.identityCell}>
           <Text strong>{record.account}</Text>
@@ -284,7 +284,7 @@ export default function LoginAuditManagement() {
         loading={loading}
         pagination={pagination}
         emptyText="暂无登录审计记录"
-        scroll={{ x: 1100 }}
+        scroll={{ x: 1044 }}
       />
 
       {/* 3. 详情 Modal */}

@@ -76,6 +76,7 @@ export default function SsoAuthorizations() {
     },
     {
       title: '授权客户端应用',
+      width: 190,
       dataIndex: 'clientId',
       key: 'clientId',
       render: (val, record) => (
@@ -91,7 +92,7 @@ export default function SsoAuthorizations() {
       title: '状态',
       dataIndex: 'status',
       key: 'status',
-      width: 120,
+      width: 100,
       render: (val) => (
         <Tag color={val === 'valid' ? 'green' : 'red'}>
           {val === 'valid' ? '有效 (Valid)' : '已吊销 (Revoked)'}
@@ -100,6 +101,7 @@ export default function SsoAuthorizations() {
     },
     {
       title: '授权作用域 (Scopes)',
+      width: 210,
       dataIndex: 'scopes',
       key: 'scopes',
       render: (scopes: string[]) => (
@@ -168,7 +170,7 @@ export default function SsoAuthorizations() {
         loading={loading}
         pagination={pagination}
         emptyText="暂无用户授权记录"
-        scroll={{ x: 800 }}
+        scroll={{ x: 1030 }}
       />
     </div>
   );

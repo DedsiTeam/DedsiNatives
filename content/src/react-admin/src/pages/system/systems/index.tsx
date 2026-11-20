@@ -163,7 +163,7 @@ export default function SystemManagement() {
     {
       title: '系统标识与名称',
       key: 'name',
-      width: 240,
+      width: 172,
       render: (_, record) => (
         <div className={styles.cellWrapper}>
           <div className={styles.cellInfo}>
@@ -181,6 +181,7 @@ export default function SystemManagement() {
     },
     {
       title: '系统说明',
+      width: 256,
       dataIndex: 'description',
       key: 'description',
       render: (value: string | null) =>
@@ -196,7 +197,7 @@ export default function SystemManagement() {
       title: '展示排序',
       dataIndex: 'sort',
       key: 'sort',
-      width: 110,
+      width: 96,
       render: (sort: number) => (
         <Tag color="blue" style={{ borderRadius: 10, fontWeight: 600 }}>
           {sort}
@@ -206,7 +207,7 @@ export default function SystemManagement() {
     {
       title: '操作',
       key: 'actions',
-      width: 220,
+      width: 224,
       fixed: 'right',
       render: (_, record) => (
         <Space size={4}>
@@ -274,7 +275,7 @@ export default function SystemManagement() {
         loading={loading}
         pagination={pagination}
         emptyText="暂无系统数据"
-        scroll={{ x: 800 }}
+        scroll={{ x: 1008 }}
       />
 
       {/* 3. 新增 / 编辑系统弹窗 Modal */}

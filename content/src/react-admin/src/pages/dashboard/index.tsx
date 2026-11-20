@@ -310,6 +310,7 @@ export const Dashboard: React.FC = () => {
               rowKey="id"
               dataSource={recentAudits}
               columns={auditColumns}
+              scroll={{ x: 680 }}
               pagination={false}
               size="middle"
               loading={loading}

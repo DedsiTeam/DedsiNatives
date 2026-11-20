@@ -30,6 +30,8 @@ API 文件遵循 `$dedsi-build-react-admin-api`，页面视觉遵循 `$dedsi-sty
 
 ## 页面业务示例
 
+下例假设后端已注册产品的查看、创建、修改和删除策略，前端在 `src/auth/permissions.ts` 中用 `PERMISSIONS.products` 映射相同的权限编码。现有业务可参照 [系统管理页](../../../../src/react-admin/src/pages/system/systems/index.tsx) 和 [前端权限目录](../../../../src/react-admin/src/auth/permissions.ts)。
+
 文件：`src/pages/catalog/products/index.tsx`。标准分页管理页面必须优先复用 `src/components/crud/`，页面只保留筛选条件、列定义与业务操作。
 
 ```tsx
@@ -58,10 +60,15 @@ import {
   CrudToolbar,
   useCrudTable,
 } from '../../../components';
+import { PERMISSIONS } from '../../../auth/permissions';
+import { checkPermission } from '../../../components/Auth';
 import styles from './index.module.css';
 
 /** 产品管理页面，负责产品筛选及资料维护。 */
 export default function ProductManagement() {
+  const canCreate = checkPermission(PERMISSIONS.products.create);
+  const canUpdate = checkPermission(PERMISSIONS.products.update);
+  const canDelete = checkPermission(PERMISSIONS.products.delete);
   const [draftKeyword, setDraftKeyword] = useState('');
   const [keyword, setKeyword] = useState('');
   const [editing, setEditing] = useState<ProductRowResultDto | null>(null);
@@ -150,6 +157,7 @@ export default function ProductManagement() {
       title: '单价',
       dataIndex: 'price',
       key: 'price',
+      align: 'right',
       render: (price: number) => `¥${price.toFixed(2)}`,
     },
     {
@@ -159,6 +167,7 @@ export default function ProductManagement() {
         <Space>
           <Button
             type="text"
+            hidden={!canUpdate}
             icon={<EditOutlined />}
             onClick={() => openForm(record)}
           >
@@ -168,7 +177,7 @@ export default function ProductManagement() {
             title="确认删除该产品？"
             onConfirm={() => void handleDelete(record.id, '产品已删除')}
           >
-            <Button type="text" danger icon={<DeleteOutlined />}>删除</Button>
+            <Button type="text" danger hidden={!canDelete} icon={<DeleteOutlined />}>删除</Button>
           </Popconfirm>
         </Space>
       ),
@@ -183,7 +192,7 @@ export default function ProductManagement() {
         onSearchChange={setDraftKeyword}
         onSearch={handleSearch}
         onReset={handleReset}
-        createButton={{ text: '新增产品', onClick: () => openForm() }}
+        createButton={{ text: '新增产品', hidden: !canCreate, onClick: () => openForm() }}
       />
 
       <CrudTable<ProductRowResultDto>
@@ -202,6 +211,13 @@ export default function ProductManagement() {
         onCancel={() => !submitting && setModalOpen(false)}
         confirmLoading={submitting}
         cancelButtonProps={{ disabled: submitting }}
+        styles={{ footer: { textAlign: 'start' } }}
+        footer={(_, { OkBtn, CancelBtn }) => (
+          <Space>
+            <OkBtn />
+            <CancelBtn />
+          </Space>
+        )}
       >
         <Form form={form} layout="vertical">
           <Form.Item
@@ -232,15 +248,21 @@ export default function ProductManagement() {
 在 `src/router/index.tsx` 中静态导入并注册：
 
 ```tsx
+import AuthGuard from '../components/AuthGuard';
+import { PERMISSIONS } from '../auth/permissions';
 import ProductManagement from '../pages/catalog/products';
 
 {
   path: 'catalog/products',
-  element: <ProductManagement />,
+  element: (
+    <AuthGuard permission={PERMISSIONS.products.view}>
+      <ProductManagement />
+    </AuthGuard>
+  ),
 }
 ```
 
-若菜单中增加入口，其 key 和导航地址都使用 `/catalog/products`。不要只加菜单不加路由，也不要让菜单路径与路由大小写不一致。
+布局通过 `MenuApiService.getCurrentUserMenus()` 加载后端菜单树。需要菜单入口时，其导航地址使用 `/catalog/products`，查看权限与路由保持一致。不要只加菜单不加路由，也不要让菜单路径与路由大小写不一致。
 
 ## 输出检查
 

@@ -7,7 +7,7 @@
 文件：`src/pages/catalog/products/index.tsx`
 
 ```tsx
-import { Button, Tag, type TablePaginationConfig, type TableProps } from 'antd';
+import { Button, type TablePaginationConfig, type TableProps } from 'antd';
 import { ReloadOutlined } from '@ant-design/icons';
 import type { ProductRowResultDto } from '../../../apiServices';
 import {
@@ -35,6 +35,8 @@ interface ProductManagementViewProps {
   onReset: () => void;
   /** 刷新当前页。 */
   onReload: () => void;
+  /** 当前用户拥有产品创建权限。 */
+  canCreate: boolean;
   /** 打开新增产品弹窗。 */
   onCreate: () => void;
 }
@@ -49,6 +51,7 @@ export function ProductManagementView({
   onSearch,
   onReset,
   onReload,
+  canCreate,
   onCreate,
 }: ProductManagementViewProps) {
   const columns: TableProps<ProductRowResultDto>['columns'] = [
@@ -67,17 +70,8 @@ export function ProductManagementView({
       title: '单价',
       dataIndex: 'price',
       key: 'price',
+      align: 'right',
       render: (price: number) => `¥${price.toFixed(2)}`,
-    },
-    {
-      title: '状态',
-      dataIndex: 'isEnabled',
-      key: 'isEnabled',
-      render: (isEnabled: boolean) => (
-        <Tag color={isEnabled ? 'success' : 'default'}>
-          {isEnabled ? '启用' : '停用'}
-        </Tag>
-      ),
     },
   ];
 
@@ -98,7 +92,7 @@ export function ProductManagementView({
             刷新
           </Button>
         )}
-        createButton={{ text: '新增产品', onClick: onCreate }}
+        createButton={{ text: '新增产品', hidden: !canCreate, onClick: onCreate }}
       />
 
       <CrudTable<ProductRowResultDto>
@@ -122,7 +116,7 @@ export function ProductManagementView({
 .page {
   display: flex;
   flex-direction: column;
-  gap: var(--space-20);
+  gap: 1rem;
   width: 100%;
 }
 ```
@@ -134,4 +128,4 @@ export function ProductManagementView({
 - 页面使用统一 `components` 和 `apiServices` 出口，不重复声明网络 DTO。
 - 筛选变化后的页码重置由 `useCrudTable` 处理；展示组件不维护另一套分页状态。
 - ID 复制、工具栏、表格卡片、空状态和分页器均复用 CRUD 组件。
-- CSS 只消费项目 Token；窄屏时通用组件和业务列仍可操作。
+- 主布局间距为 `1rem`，颜色复用项目 Token；窄屏时通用组件和业务列仍可操作。

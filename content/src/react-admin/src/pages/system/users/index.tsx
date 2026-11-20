@@ -753,7 +753,7 @@ export const UserManagement: React.FC = () => {
     {
       title: '用户信息',
       key: 'userInfo',
-      width: 260,
+      width: 200,
       render: (_, record) => {
         return (
           <div className={styles.userCell}>
@@ -909,7 +909,7 @@ export const UserManagement: React.FC = () => {
         dataSource={users}
         rowKey="id"
         loading={loading}
-        scroll={{ x: 1100 }}
+        scroll={{ x: 1050 }}
         emptyText="暂无用户数据"
         pagination={{
           current: pageIndex,

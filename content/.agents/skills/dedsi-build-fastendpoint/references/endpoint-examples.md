@@ -9,11 +9,14 @@
 - [分页查询端点](#分页查询端点)
 - [匿名端点](#匿名端点)
 
+示例中的 `ManagementPermissions.Products` 表示产品模块已确认的权限常量。新增模块时将相应权限纳入 `ManagementPermissions.All`，供 Host 注册策略，并和前端权限编码对齐。现有实现见 [权限目录](../../../../src/dotnet/src/DedsiNative.Core/Permissions/ManagementPermissions.cs) 与 [字典创建端点](../../../../src/dotnet/src/DedsiNative.Endpoints/Endpoints/DictionaryEndpoints/CreateDictionaryEndpoint.cs)。
+
 ## 创建端点
 
-文件：`DedsiNative.Endpoints/ProductEndpoints/CreateProductEndpoint.cs`
+文件：`src/DedsiNative.Endpoints/Endpoints/ProductEndpoints/CreateProductEndpoint.cs`
 
 ```csharp
+using DedsiNative.Permissions;
 using DedsiNative.Products;
 using FastEndpoints;
 
@@ -44,7 +47,8 @@ public sealed class CreateProductEndpoint(IProductRepository productRepository)
     /// </summary>
     public override void Configure()
     {
-        Post("/api/product/create");
+        Post("product/create");
+        Policies(ManagementPermissions.Products.Create);
     }
 
     /// <summary>
@@ -69,9 +73,10 @@ public sealed class CreateProductEndpoint(IProductRepository productRepository)
 
 ## 详情端点
 
-文件：`DedsiNative.Endpoints/ProductEndpoints/GetProductEndpoint.cs`
+文件：`src/DedsiNative.Endpoints/Endpoints/ProductEndpoints/GetProductEndpoint.cs`
 
 ```csharp
+using DedsiNative.Permissions;
 using DedsiNative.Products;
 using FastEndpoints;
 
@@ -97,7 +102,8 @@ public sealed class GetProductEndpoint(IProductRepository productRepository)
     /// </summary>
     public override void Configure()
     {
-        Get("/api/product/{id}");
+        Get("product/{id}");
+        Policies(ManagementPermissions.Products.View);
     }
 
     /// <summary>
@@ -122,12 +128,13 @@ public sealed class GetProductEndpoint(IProductRepository productRepository)
 
 ## 分页查询端点
 
-分页 Endpoint 使用 Query 契约；列表、分页、统计、导出和 DTO 投影同样属于 Query 职责。Infrastructure Query 通过主构造函数注入对应的 DbContext 接口，默认使用 `AsNoTracking()`，使用 `WhereIf` 组合可选筛选条件，并在数据库端完成筛选、排序、分页、统计和 DTO 投影。Query 不得注入具体 DbContext，也不得返回实体、聚合根或 `IQueryable`。
+分页 Endpoint 使用 Query 契约；列表、分页、统计、导出和 DTO 投影同样属于 Query 职责。Infrastructure Query 通过主构造函数注入 `DedsiNativeDbContext`，默认使用 `AsNoTracking()`，使用 `WhereIf` 组合可选筛选条件，并在数据库端完成筛选、排序、分页、统计和 DTO 投影。Query 不得返回实体、聚合根或 `IQueryable`。
 
-文件：`DedsiNative.Endpoints/ProductEndpoints/PagedProductEndpoint.cs`
+文件：`src/DedsiNative.Endpoints/Endpoints/ProductEndpoints/PagedProductEndpoint.cs`
 
 ```csharp
 using Dedsi.Ddd.Application.Contracts.Dtos;
+using DedsiNative.Permissions;
 using DedsiNative.Products;
 using FastEndpoints;
 
@@ -173,7 +180,8 @@ public sealed class PagedProductEndpoint(IProductQuery productQuery)
     /// </summary>
     public override void Configure()
     {
-        Post("/api/product/pagedQuery");
+        Post("product/pagedQuery");
+        Policies(ManagementPermissions.Products.View);
     }
 
     /// <summary>
@@ -185,7 +193,7 @@ public sealed class PagedProductEndpoint(IProductQuery productQuery)
         PagedProductRequest req,
         CancellationToken ct)
     {
-        var query = new ProductPagedQuery(
+        var query = new ProductPagedQueryInput(
             req.Name,
             req.GetSkipCount(),
             req.PageSize,
@@ -217,7 +225,7 @@ public sealed class PagedProductEndpoint(IProductQuery productQuery)
 /// </summary>
 public override void Configure()
 {
-    Post("/api/auth/login");
+    Post("auth/login");
 
     // 登录接口必须允许匿名访问，否则用户无法获取初始访问令牌。
     AllowAnonymous();

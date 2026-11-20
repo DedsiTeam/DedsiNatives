@@ -5,7 +5,7 @@
 - 使用 .NET 11、C# 最新语言版本和可空引用类型。
 - 使用 ABP 模块组织依赖注入和应用初始化。
 - 使用 FastEndpoints 暴露 HTTP API。
-- 使用 EF Core 10 与 PostgreSQL 持久化数据。
+- 使用 EF Core 11 与 PostgreSQL 持久化数据。
 - 使用 Dedsi Clean Architecture 与 Dedsi DDD 基类。
 
 ## 目录和职责
@@ -27,7 +27,7 @@
 │       ├── Applications/
 │       │   └── {Feature}/
 │       │       └── EventHandlers/
-│       └── {Feature}Endpoints/
+│       └── Endpoints/{Feature}Endpoints/
 └── host/DedsiNative.Host/
     ├── DedsiNativeHostModule.cs
     └── Program.cs
@@ -45,14 +45,14 @@
 
 - 实现仓储、查询、DbContext、实体映射和外部服务。
 - 把所有 `IEntityTypeConfiguration<T>` 放入 `EntityFrameworkCore/Configurations/`。
-- 在 DbContext 接口和实现中同步增加 DbSet。
-- Query 实现通过主构造函数注入对应的 DbContext 接口（本项目为 `IDedsiNativeDbContext`），禁止注入具体 DbContext；Repository 实现通过主构造函数注入 `IDbContextProvider<DedsiNativeDbContext> dbContextProvider`。
+- 在 `DedsiNativeDbContext` 中增加 DbSet。
+- Query 实现通过主构造函数注入 `DedsiNativeDbContext`；Repository 实现通过主构造函数注入 `IDbContextProvider<DedsiNativeDbContext> dbContextProvider`。
 - Query 默认使用 `AsNoTracking()`，并在数据库端完成筛选、排序、分页、统计和 DTO 投影；不得返回实体、聚合根或 `IQueryable`。
 
 ### Endpoints
 
 - 使用 FastEndpoints，不创建 MVC Controller。
-- 按 `DedsiNative.Endpoints/{Feature}Endpoints/` 组织 API。
+- 按 `src/DedsiNative.Endpoints/Endpoints/{Feature}Endpoints/` 组织 API。
 - 创建、修改和删除端点依赖仓储；查询完整领域模型或聚合明细时通过 `GetAsync(id, true, cancellationToken)` 加载完整聚合。
 - 列表、分页、统计、导出和 DTO 投影端点依赖查询契约，由 Infrastructure 完成数据库端查询与投影。
 - 不直接注入或操作 DbContext。

@@ -12,7 +12,7 @@
 
 ## DbContext
 
-- 在 `IDedsiNativeDbContext` 与 `DedsiNativeDbContext` 同时增加 `DbSet<T>`。
+- 在 `DedsiNativeDbContext` 中增加 `DbSet<T>`。
 - 保持 `[ConnectionStringName(DedsiNativeCoreConsts.ConnectionStringName)]`。
 - 继续通过 `ApplyConfigurationsFromAssembly` 自动加载实体配置。
 - 不在 DbContext 的 `OnModelCreating` 中堆叠单个实体的字段配置。
@@ -46,7 +46,7 @@ public sealed class ProductRepository(
 ## Query
 
 - 在 Core 暴露不依赖 EF Core 的查询接口。
-- 在 Infrastructure 实现 Query，并通过主构造函数注入对应的 DbContext 接口（本项目为 `IDedsiNativeDbContext`）；禁止注入具体的 `DedsiNativeDbContext`。
+- 在 Infrastructure 实现 Query，并通过主构造函数注入 `DedsiNativeDbContext`。
 - Query 用于列表、分页、统计、导出和 DTO 投影查询；查询完整领域模型或聚合明细时通过仓储 `GetAsync(id, true, cancellationToken)` 加载完整聚合，不得在 Query 中重复实现。
 - 把筛选、排序、分页、统计和投影放在 Query 实现中。
 - 可选筛选条件使用 `WhereIf` 逐项链式组合，并核对条件与实体属性一一对应。

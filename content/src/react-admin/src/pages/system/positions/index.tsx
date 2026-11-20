@@ -340,7 +340,7 @@ export default function PositionManagement() {
     {
       title: '岗位名称与归属',
       key: 'name',
-      width: 240,
+      width: 200,
       render: (_, record) => (
         <div className={styles.cellWrapper}>
           <div className={styles.cellInfo}>
@@ -361,7 +361,7 @@ export default function PositionManagement() {
       title: '权限数量',
       dataIndex: 'permissionCount',
       key: 'permissionCount',
-      width: 120,
+      width: 100,
       render: (count: number) => (
         <Tag color="blue" style={{ borderRadius: 10 }}>
           <KeyOutlined style={{ marginRight: 4 }} />
@@ -373,7 +373,7 @@ export default function PositionManagement() {
       title: '关联机构数',
       dataIndex: 'organizationCount',
       key: 'organizationCount',
-      width: 130,
+      width: 116,
       render: (count: number) => (
         <Tag color="cyan" style={{ borderRadius: 10 }}>
           <BankOutlined style={{ marginRight: 4 }} />
@@ -385,7 +385,7 @@ export default function PositionManagement() {
       title: '启用状态',
       dataIndex: 'isEnabled',
       key: 'isEnabled',
-      width: 160,
+      width: 100,
       render: (isEnabled: boolean, record) => (
         <Space size={8}>
           <Switch
@@ -504,7 +504,7 @@ export default function PositionManagement() {
         loading={loading}
         pagination={pagination}
         emptyText="暂无岗位数据"
-        scroll={{ x: 1080 }}
+        scroll={{ x: 996 }}
       />
 
       {/* 3. 新增 / 编辑岗位弹窗 Modal */}

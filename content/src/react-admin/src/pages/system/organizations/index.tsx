@@ -338,6 +338,7 @@ export default function OrganizationManagement() {
     },
     {
       title: '说明备注',
+      width: 190,
       dataIndex: 'description',
       key: 'description',
       ellipsis: true,
@@ -451,7 +452,7 @@ export default function OrganizationManagement() {
           dataSource={filteredTree}
           pagination={false}
           defaultExpandAllRows
-          scroll={{ x: 1000 }}
+          scroll={{ x: 1280 }}
         />
       </Card>
 

@@ -1,3 +1,9 @@
+# 维护 DedsiNative 模板
+
+此仓库在根目录打包 NuGet 模板，模板源码位于 `content/`。修改模板前，先读取 [项目规则](content/AGENTS.md) 及对应子目录的规则。从仓库根使用 Codex 时，按任务直接读取 [项目 Skill](content/.agents/skills/)；模板中的 Agent 配置位于 [content/.codex](content/.codex/)。
+
+模板文档和角色命令以 `content/` 为工作目录。通过 `dotnet new dedsi-native` 创建项目后，在生成项目的根目录使用这些规则和命令。
+
 <!-- trail:start -->
 ## Trail — repo context graph
 

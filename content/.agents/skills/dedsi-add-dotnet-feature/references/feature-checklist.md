@@ -16,9 +16,9 @@
 
 - [ ] 创建独立 `IEntityTypeConfiguration<T>`。
 - [ ] 配置表、Schema、主键、长度、必填性、审计字段和并发令牌。
-- [ ] DbContext 接口与实现同步增加 DbSet。
+- [ ] 在 `DedsiNativeDbContext` 中增加 DbSet。
 - [ ] 仓储和查询实现放在约定目录。
-- [ ] Query 实现的主构造函数注入对应的 DbContext 接口（本项目为 `IDedsiNativeDbContext`），未注入具体 DbContext。
+- [ ] Query 实现的主构造函数注入 `DedsiNativeDbContext`。
 - [ ] Repository 实现的主构造函数注入 `IDbContextProvider<DedsiNativeDbContext> dbContextProvider`。
 - [ ] Query 默认使用 `AsNoTracking()`，并在数据库端完成筛选、排序、分页、统计和 DTO 投影。
 - [ ] 外部服务实现放在 Infrastructure。
@@ -26,12 +26,12 @@
 
 ## Endpoints
 
-- [ ] Endpoint 位于 `DedsiNative.Endpoints/{Feature}Endpoints/`。
+- [ ] Endpoint 位于 `src/DedsiNative.Endpoints/Endpoints/{Feature}Endpoints/`。
 - [ ] 每个 Endpoint 独立文件；其 Request、Response 和 Endpoint 默认写在同一文件。
 - [ ] 同一 Endpoint 的相关 DTO、Validator 和实现至少位于同一功能目录。
 - [ ] 创建、修改、删除及完整聚合查询使用仓储；列表、分页、统计、导出和 DTO 投影使用查询契约。
 - [ ] Endpoint、应用服务和事件处理器未直接注入或操作 DbContext。
-- [ ] 路由、HTTP 方法、认证、响应和取消令牌处理完整。
+- [ ] 路由使用业务相对路径，管理端权限与操作匹配，HTTP 方法、响应和取消令牌处理完整。
 - [ ] Request、Response、Endpoint 具有中文 XML 文档。
 
 ## 验证

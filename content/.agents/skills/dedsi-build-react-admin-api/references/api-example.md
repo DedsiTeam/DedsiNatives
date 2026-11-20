@@ -1,6 +1,6 @@
 # API 示例代码
 
-以下示例以 `Product` 模块展示标准 DTO、Service 和统一导出方式。生成代码时复用结构和写法，不照抄业务字段。
+以下示例以 `Product` 模块展示标准 DTO、Service 和统一导出方式。其创建、详情和分页响应与 [Product Endpoint 示例](../../dedsi-build-fastendpoint/references/endpoint-examples.md) 对应。调用已有接口时，以该接口的实际 JSON 为准。
 
 ## 文档导航
 
@@ -34,8 +34,6 @@ import type { PageInputDto } from '../../../core/base-dto';
 export interface ProductQueryInputDto extends PageInputDto {
   /** 产品名称筛选条件，为空时不按名称过滤。 */
   name?: string;
-  /** 是否按启用状态筛选。 */
-  isEnabled?: boolean;
 }
 
 /**
@@ -74,8 +72,6 @@ export interface ProductRowResultDto {
   name: string;
   /** 产品单价，单位为元。 */
   price: number;
-  /** 产品是否启用。 */
-  isEnabled: boolean;
 }
 
 /**
@@ -91,11 +87,16 @@ export interface ProductPageResultDto {
 /**
  * 产品详情结果。
  */
-export interface ProductResultDto extends ProductRowResultDto {
-  /** 产品创建时间，使用后端返回的 ISO 8601 字符串。 */
-  creationTime: string;
+export type ProductResultDto = ProductRowResultDto;
+
+/** 创建产品后返回的领域标识。 */
+export interface CreateProductResultDto {
+  /** 新产品的唯一标识。 */
+  id: string;
 }
 ```
+
+如果实际业务响应包含日期时间，DTO 使用字符串保留后端的北京时间格式 `yyyy-MM-dd HH:mm:ss.FFFFFFF`。
 
 ## API Service
 
@@ -109,6 +110,7 @@ import type {
   UpdateProductInputDto,
 } from './dtos/product-input.dto';
 import type {
+  CreateProductResultDto,
   ProductPageResultDto,
   ProductResultDto,
 } from './dtos/product-result.dto';
@@ -123,7 +125,7 @@ export class ProductApiService {
    */
   static getPageList(input: ProductQueryInputDto): Promise<ProductPageResultDto> {
     return request.post<ProductPageResultDto, ProductQueryInputDto>(
-      '/api/product/pagedQuery',
+      '/product/pagedQuery',
       input,
     );
   }
@@ -134,7 +136,7 @@ export class ProductApiService {
    */
   static getById(id: string): Promise<ProductResultDto> {
     return request.get<ProductResultDto>(
-      `/api/product/${encodeURIComponent(id)}`,
+      `/product/${encodeURIComponent(id)}`,
     );
   }
 
@@ -142,8 +144,8 @@ export class ProductApiService {
    * 创建产品并返回新产品标识。
    * @param input 创建产品参数。
    */
-  static create(input: CreateProductInputDto): Promise<string> {
-    return request.post<string, CreateProductInputDto>('/api/product/create', input);
+  static create(input: CreateProductInputDto): Promise<CreateProductResultDto> {
+    return request.post<CreateProductResultDto, CreateProductInputDto>('/product/create', input);
   }
 
   /**
@@ -153,7 +155,7 @@ export class ProductApiService {
    */
   static update(id: string, input: UpdateProductInputDto): Promise<boolean> {
     return request.post<boolean, UpdateProductInputDto>(
-      `/api/product/update/${encodeURIComponent(id)}`,
+      `/product/update/${encodeURIComponent(id)}`,
       input,
     );
   }
@@ -164,7 +166,7 @@ export class ProductApiService {
    */
   static delete(id: string): Promise<boolean> {
     return request.post<boolean>(
-      `/api/product/delete/${encodeURIComponent(id)}`,
+      `/product/delete/${encodeURIComponent(id)}`,
     );
   }
 }
@@ -182,6 +184,7 @@ export type {
   UpdateProductInputDto,
 } from './modules/product/dtos/product-input.dto';
 export type {
+  CreateProductResultDto,
   ProductPageResultDto,
   ProductResultDto,
   ProductRowResultDto,

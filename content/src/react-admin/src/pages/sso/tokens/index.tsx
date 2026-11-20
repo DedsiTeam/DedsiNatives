@@ -91,14 +91,14 @@ export default function SsoTokens() {
       title: '令牌类型',
       dataIndex: 'type',
       key: 'type',
-      width: 300,
+      width: 168,
       render: (val) => <Tag color="purple">{val}</Tag>,
     },
     {
       title: '状态',
       dataIndex: 'status',
       key: 'status',
-      width: 110,
+      width: 96,
       render: (val) => (
         <Tag color={val === 'valid' ? 'green' : 'red'}>
           {val === 'valid' ? '有效' : '已废止'}
@@ -170,7 +170,7 @@ export default function SsoTokens() {
         loading={loading}
         pagination={pagination}
         emptyText="暂无活跃令牌记录"
-        scroll={{ x: 900 }}
+        scroll={{ x: 1334 }}
       />
     </div>
   );

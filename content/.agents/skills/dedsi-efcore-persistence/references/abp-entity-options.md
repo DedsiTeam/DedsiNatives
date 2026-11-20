@@ -28,7 +28,8 @@ Configure<AbpEntityOptions>(options =>
     {
         entityOptions.DefaultWithDetailsFunc = query => query
             .Include(user => user.LoginInfo)
-            .Include(user => user.Positions);
+            .Include(user => user.Positions)
+            .Include(user => user.Organizations);
     });
 
     options.Entity<Position>(entityOptions =>

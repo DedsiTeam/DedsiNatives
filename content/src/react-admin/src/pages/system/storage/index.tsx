@@ -232,7 +232,7 @@ export default function StorageManagement() {
       title: '文件名',
       dataIndex: 'fileName',
       key: 'fileName',
-      width: 260,
+      width: 224,
       render: (name: string, record) => (
         <div className={styles.fileNameWrapper}>
           {getFileIcon(record.extension)}
@@ -403,7 +403,7 @@ export default function StorageManagement() {
         dataSource={tableItems}
         pagination={pagination}
         emptyText="暂无文件数据"
-        scroll={{ x: 1000 }}
+        scroll={{ x: 1254 }}
       />
 
       {/* 3. 上传文件弹窗 */}

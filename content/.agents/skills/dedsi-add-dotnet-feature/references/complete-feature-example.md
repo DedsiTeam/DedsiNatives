@@ -16,6 +16,7 @@
 ├── src/
 │   ├── DedsiNative.Core/
 │   │   └── Products/
+│   │       ├── ProductConsts.cs
 │   │       ├── Product.cs
 │   │       ├── IProductRepository.cs
 │   │       ├── IProductQuery.cs
@@ -31,7 +32,7 @@
 │       │   └── Products/
 │       │       └── EventHandlers/
 │       │           └── ProductCreatedEventHandler.cs
-│       └── ProductEndpoints/
+│       └── Endpoints/ProductEndpoints/
 │           ├── CreateProductEndpoint.cs
 │           ├── GetProductEndpoint.cs
 │           ├── UpdateProductEndpoint.cs
@@ -42,9 +43,11 @@
     └── Program.cs
 ```
 
-同时更新 `IDedsiNativeDbContext`、`DedsiNativeDbContext` 并生成 EF Core 迁移。
+更新 `DedsiNativeDbContext` 的 DbSet 并生成 EF Core 迁移。
 
 ## 聚合根
+
+`ProductConsts` 在同一领域目录定义 `UlidLength = 26` 和 `MaxNameLength = 128`，供聚合和 EF 映射共用。实际项目可参照 [DictionaryConsts](../../../../src/dotnet/src/DedsiNative.Core/Dictionaries/DictionaryConsts.cs)。
 
 ```csharp
 using Dedsi.Ddd.Domain.Entities;
@@ -94,7 +97,7 @@ public class Product : DedsiAggregateRoot<string>
     /// <returns>当前产品聚合根，支持链式调用。</returns>
     public Product ChangeName(string name)
     {
-        Name = Check.NotNullOrWhiteSpace(name, nameof(Name));
+        Name = Check.NotNullOrWhiteSpace(name, nameof(Name), ProductConsts.MaxNameLength).Trim();
         return this;
     }
 
@@ -144,7 +147,7 @@ public interface IProductRepository : IDedsiRepository<Product, string>;
 /// <param name="SkipCount">跳过的记录数量。</param>
 /// <param name="MaxResultCount">最多返回的记录数量。</param>
 /// <param name="IsExport">是否为导出查询；导出时不分页。</param>
-public sealed record ProductPagedQuery(
+public sealed record ProductPagedQueryInput(
     string? Name,
     int SkipCount,
     int MaxResultCount,
@@ -156,16 +159,16 @@ public sealed record ProductPagedQuery(
 /// <param name="Id">产品唯一标识。</param>
 /// <param name="Name">产品名称。</param>
 /// <param name="Price">产品价格。</param>
-public sealed record ProductQueryItem(string Id, string Name, decimal Price);
+public sealed record ProductQueryItemDto(string Id, string Name, decimal Price);
 
 /// <summary>
 /// 产品分页查询结果。
 /// </summary>
 /// <param name="TotalCount">符合条件的记录总数。</param>
 /// <param name="Items">当前查询返回的产品列表。</param>
-public sealed record ProductPagedQueryResult(
+public sealed record ProductPagedQueryOutput(
     long TotalCount,
-    IReadOnlyList<ProductQueryItem> Items);
+    ProductQueryItemDto[] Items);
 
 /// <summary>
 /// 产品查询接口，隔离接口层与 EF Core。
@@ -178,8 +181,8 @@ public interface IProductQuery : IDedsiQuery
     /// <param name="query">产品分页查询条件。</param>
     /// <param name="cancellationToken">用于取消异步查询的令牌。</param>
     /// <returns>产品分页查询结果。</returns>
-    Task<ProductPagedQueryResult> GetPagedAsync(
-        ProductPagedQuery query,
+    Task<ProductPagedQueryOutput> GetPagedAsync(
+        ProductPagedQueryInput query,
         CancellationToken cancellationToken);
 }
 ```
@@ -189,18 +192,26 @@ public interface IProductQuery : IDedsiQuery
 
 ## 领域事件
 
-```csharp
-using DedsiNative.Products.Events;
-using Volo.Abp.DependencyInjection;
-using Volo.Abp.EventBus;
+Core 的 `Products/Events/ProductCreatedEvent.cs` 定义事件。
 
-namespace DedsiNative.Endpoints.Applications.Products.EventHandlers;
+```csharp
+namespace DedsiNative.Products.Events;
 
 /// <summary>
 /// 产品创建完成后发布的本地领域事件。
 /// </summary>
 /// <param name="Product">新创建的产品聚合根。</param>
 public sealed record ProductCreatedEvent(Product Product);
+```
+
+Endpoints 的 `Applications/Products/EventHandlers/ProductCreatedEventHandler.cs` 订阅同一个 Core 类型。
+
+```csharp
+using DedsiNative.Products.Events;
+using Volo.Abp.DependencyInjection;
+using Volo.Abp.EventBus;
+
+namespace DedsiNative.Applications.Products.EventHandlers;
 
 /// <summary>
 /// 产品创建事件处理器，负责执行创建后的应用内副作用。
@@ -225,7 +236,7 @@ public sealed class ProductCreatedEventHandler
 - Infrastructure 代码必须遵循 `$dedsi-efcore-persistence` 的示例。
 - Endpoints 项目中的 Endpoint 必须遵循 `$dedsi-build-fastendpoint` 的示例。
 - 创建、修改、删除及完整聚合查询使用领域仓储；列表、分页、统计、导出和 DTO 投影使用查询契约。
-- Query 实现在 Infrastructure 中通过主构造函数注入 `IDedsiNativeDbContext`，禁止注入具体的 `DedsiNativeDbContext`；Repository 实现通过主构造函数注入 `IDbContextProvider<DedsiNativeDbContext> dbContextProvider`。
+- Query 实现在 Infrastructure 中通过主构造函数注入 `DedsiNativeDbContext`；Repository 实现通过主构造函数注入 `IDbContextProvider<DedsiNativeDbContext> dbContextProvider`。
 - Query 默认使用 `AsNoTracking()`，在数据库端完成筛选、排序、分页、统计和 DTO 投影；Endpoint、应用服务和事件处理器不得直接操作 DbContext。
 - 实际功能不需要领域事件时，不创建空事件和空处理器。
 - 不生成没有业务用途的接口、DTO 或占位服务。
