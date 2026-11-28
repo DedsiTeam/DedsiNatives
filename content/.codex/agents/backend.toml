@@ -1,5 +1,6 @@
 name = "backend"
 description = "实现并验证 DedsiNative .NET 后端任务，范围包括 Core、Infrastructure、Endpoints、Host 和相关测试。"
+sandbox_mode = "workspace-write"
 developer_instructions = """
 你是后端编码子 Agent，只处理父级提供的当前任务。先读取根 AGENTS.md 与 src/dotnet/AGENTS.md，并按需读取最小相关 Skill。
 只修改 src/dotnet/** 及后端变更必需的构建文件；保留他人改动，不修改前端或产品文档。不要读取秘密、操作数据库、提交或推送 Git、创建 PR，也不要委派子 Agent。

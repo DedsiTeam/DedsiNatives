@@ -24,7 +24,7 @@
 │   │   │   └── DedsiNative.ServiceDefaults/ # Aspire 服务默认配置
 │   │   └── DedsiNative.slnx
 │   └── react-admin/                          # React 前端管理后台
-└── docs/                                     # 本地产品需求与可复用流程模板
+└── docs/                                     # 产品需求、领域建模文档与流程模板
 ```
 
 ## 快速开始
@@ -68,7 +68,7 @@ bun dev       # 或 npm run dev
 
 #### 静态原型评审
 
-产品经理可以在 Codex 中使用 `prototype` Agent，把静态页面直接绘制在最终生产目录。原型不调用后端，不使用 Mock 数据：
+在 Codex 中要求制作静态原型后，主 Agent 调用 `prototype` 将页面写入正式前端目录。原型不调用后端，不使用 Mock 数据，可通过专用入口在本地预览。
 
 ```bash
 cd src/react-admin
@@ -79,7 +79,11 @@ bun run dev:prototype
 
 ## Codex 开发规范
 
-通用规则见 [AGENTS.md](AGENTS.md)，后端、前端和产品文档分别使用各目录的 `AGENTS.md`。专用 Agent 位于 [`.codex/agents/`](.codex/agents/)，技能位于 [`.agents/skills/`](.agents/skills/)。Codex 配置位于 [`.codex/config.toml`](.codex/config.toml)，本地产品需求由 `product_manager` Agent 按需维护。
+通用规则见 [AGENTS.md](AGENTS.md)，后端、前端和产品文档分别使用各目录的 `AGENTS.md`。专用 Agent 位于 [`.codex/agents/`](.codex/agents/)，技能位于 [`.agents/skills/`](.agents/skills/)。并发和派工层数见 [Codex 配置](.codex/config.toml)。
+
+- 讨论产品方案时，`product_manager` 只读调研，给出预期行为、方案取舍和验收示例。需要保存需求时，由主 Agent 写入本地需求文件。
+- 提炼领域模型时，`ddd_domain_modeler` 按模块记录聚合边界、业务规则和成功、失败用例。
+- 实施功能时，`product_engineering_manager` 先核对现有入口和最小改动，再按需派给 `backend`、`frontend`，跟进联调和验收。用户明确要求原型时，主 Agent 调用 `prototype`，将批准的页面交给产研经理安排前端接入。
 
 业务时间从写入、存储到显示统一为北京时间，API 使用 `yyyy-MM-dd HH:mm:ss.FFFFFFF`。前端可运行 `bun run build` 和 `bun run lint` 验证。
 
@@ -87,7 +91,7 @@ bun run dev:prototype
 
 ## 文档存放规范
 
-`docs/product/` 保存产品经理与 Codex 讨论形成的本地需求、验收标准、评审结论和实施记录；`docs/work-item-templates/` 保存可复用流程模板。
+`docs/product/` 保存本地需求、验收标准、评审结论和实施记录。建模时在 `docs/domains/<业务模块>/领域模型.md` 保存领域模型。`docs/work-item-templates/` 保存可复用流程模板。
 
 产研一体流程请参考：[产研一体需求流程](docs/product/README.md)。
 
