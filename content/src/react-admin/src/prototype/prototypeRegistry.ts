@@ -9,8 +9,8 @@ export interface PrototypeDefinition {
 /**
  * 已进入评审的静态原型注册表。
  *
- * 原型页面必须位于最终生产目录，例如
- * `src/pages/system/users/index.tsx`；这里只保存评审期间的临时路由关系。
- * 正式研发完成时删除对应注册项，但保留并继续完善页面组件。
+ * 登记键使用大写，例如 WI-USER-SEARCH。新页面可放在计划使用的目录；
+ * 已上线页面的改版组件仅从本表引入，并使用独立的预览样式。
+ * 原型通过评审并获实施授权后，将批准的交互接入正式页面并移除登记项。
  */
 export const prototypeRegistry: Readonly<Record<string, PrototypeDefinition>> = {};

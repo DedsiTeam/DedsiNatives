@@ -1,39 +1,19 @@
 ---
 name: web-design-guidelines
-description: Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site against best practices".
+description: 用户要求审查界面、可访问性或交互体验时，用仓库内的检查项评审指定页面、文件或当前改动，给出可复现的问题与位置。
 metadata:
-  author: vercel
-  version: "1.0.0"
   argument-hint: <file-or-pattern>
 ---
 
-# Web Interface Guidelines
+# 界面与可访问性审查
 
-Review files for compliance with Web Interface Guidelines.
+审查用户指定的页面、文件或 diff。若任务已经指向当前改动，从对应页面和直接使用的组件入手。管理端样式与状态约定见[本地 UI 规范](../dedsi-style-react-admin-ui/references/ui-guidelines.md)。以下检查项随仓库维护，离线即可进行审查。
 
-## How It Works
+| 检查项 | 检查方法 |
+| --- | --- |
+| 键盘操作与焦点 | 用 Tab 和 Shift+Tab 经过主要控件，试用键盘触发主操作。打开弹窗，检查焦点进入，关闭后回到触发位置，焦点样式清晰可见。 |
+| 可访问名称与表单 | 检查按钮、仅图标操作、输入框是否具有可理解的名称。核对字段与标签、错误提示的关联，确保错误信息能指明字段和修正方法。 |
+| 文字和状态 | 检查重要信息是否仅靠颜色区分，对照正常、加载、空、失败、禁用或成功等适用状态。检查长文本和缩放后是否遮挡操作。 |
+| 布局与反馈 | 在桌面和窄屏走一遍主要操作，检查页面溢出、表格滚动和固定区域是否遮挡内容。检查动效是否尊重减少动态效果的偏好。 |
 
-1. Fetch the latest guidelines from the source URL below
-2. Read the specified files (or prompt user for files/pattern)
-3. Check against all rules in the fetched guidelines
-4. Output findings in the terse `file:line` format
-
-## Guidelines Source
-
-Fetch fresh guidelines before each review:
-
-```
-https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md
-```
-
-Use WebFetch to retrieve the latest rules. The fetched content contains all the rules and output format instructions.
-
-## Usage
-
-When a user provides a file or pattern argument:
-1. Fetch guidelines from the source URL above
-2. Read the specified files
-3. Apply all rules from the fetched guidelines
-4. Output findings using the format specified in the guidelines
-
-If no files specified, ask the user which files to review.
+每个问题给出文件与行号、触发操作、用户受到的影响和修正方向。能操作页面时写明实际观察结果；仅能静态检查时，标出需要运行时确认的项目。审查结论限于本次检查的范围。

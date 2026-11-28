@@ -18,7 +18,7 @@ function PrototypeHost() {
         <Result
           status="404"
           title="Prototype not registered"
-          subTitle="原型页面必须位于最终生产目录，注册表只用于提供临时评审入口。"
+          subTitle="请核对预览链接与注册表中的工作项 ID，例如 WI-USER-SEARCH。"
         />
       </PrototypeShell>
     );

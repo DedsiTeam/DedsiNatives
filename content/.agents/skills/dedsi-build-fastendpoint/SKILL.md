@@ -30,7 +30,7 @@ description: 按 DedsiNative 项目约定创建、修改和审查 FastEndpoints 
 3. 在一个端点文件内依次定义 Request、Response 和 Endpoint；没有请求或响应时省略对应 DTO。
 4. 使用结构化 DTO，不直接返回领域实体。
 5. 在 `Configure()` 中声明业务相对路由，全局前缀由 `ApiEndpointConfiguration` 添加。管理端按操作使用已注册的权限策略，列表和详情使用查看权限，写操作使用对应的创建、修改或删除权限。只有明确的公开接口才调用 `AllowAnonymous()`。
-6. 在 `HandleAsync()` 中完成编排，把业务规则留在聚合；完整领域模型或聚合明细通过仓储 `GetAsync(id, true, cancellationToken)` 加载，列表、分页、统计、导出和 DTO 投影留在 Query 实现。
+6. 在 `HandleAsync()` 中编排用例，调用聚合方法维护本聚合内的规则，跨聚合检查通过 Core 仓储或领域服务契约协调。完整领域模型或聚合明细通过仓储 `GetAsync(id, true, cancellationToken)` 加载，列表、分页、统计、导出和 DTO 投影留在 Query 实现。
 7. 检查路由参数、筛选字段、排序、分页、空值和状态码。
 8. 运行 `dotnet build`，并说明尚未执行的集成测试。
 

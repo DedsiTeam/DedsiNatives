@@ -32,8 +32,8 @@ import type { PageInputDto } from '../../../core/base-dto';
  * 产品分页查询参数。
  */
 export interface ProductQueryInputDto extends PageInputDto {
-  /** 产品名称筛选条件，为空时不按名称过滤。 */
-  name?: string;
+  /** 省略或传 null 时都不按名称过滤。 */
+  name?: string | null;
 }
 
 /**
@@ -95,6 +95,13 @@ export interface CreateProductResultDto {
   id: string;
 }
 ```
+
+| JSON 属性 | 只接受字符串 | 同时接受字符串和 `null` |
+| --- | --- | --- |
+| 必须出现 | `name: string` | `name: string \| null` |
+| 可以省略 | `name?: string` | `name?: string \| null` |
+
+上例的名称筛选接受省略和显式空值。登录审计详情中的 `userAgent: string | null` 则表示响应包含该字段，未记录 User-Agent 时其值为 `null`。
 
 如果实际业务响应包含日期时间，DTO 使用字符串保留后端的北京时间格式 `yyyy-MM-dd HH:mm:ss.FFFFFFF`。
 

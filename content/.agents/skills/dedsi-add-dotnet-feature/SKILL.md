@@ -15,7 +15,7 @@ description: 按 DedsiNative 的 .NET、ABP、Clean Architecture 和 DDD 约定�
 
 ## 架构约束
 
-- 保持 `Host → Endpoints → Infrastructure → Core` 的依赖方向，业务不变量只能由聚合方法维护。
+- 保持 `Host → Endpoints → Infrastructure → Core` 的依赖方向。单个聚合能判断的不变量由聚合方法维护。跨聚合规则由用例协调，按需复用领域服务和 Core 仓储契约。跨记录唯一性须有与业务范围一致的数据库约束或等效并发保障。
 - 领域事件定义与发布位于 Core；处理器位于 `Endpoints/Applications/{Feature}/EventHandlers/`，只依赖 Core 契约。
 - 创建、修改、删除和完整聚合加载使用 Repository；列表、分页、统计、导出和 DTO 投影使用 Query。
 - Query 契约位于 Core、实现在 Infrastructure，不返回实体、聚合或 `IQueryable`；Endpoint 和处理器不得直接操作 DbContext。

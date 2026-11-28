@@ -36,7 +36,7 @@ src/apiServices/
 
 1. 读取后端 Endpoint，逐项记录方法、路径、路径参数、查询参数、请求体和实际响应体；新建模块结构时再读取 [API 示例代码](references/api-example.md)。
 2. 复用 `PageInputDto` 等现有通用契约；仅在多个模块确实共享时才扩展 core DTO。
-3. 分别创建 Input DTO 和 Result DTO。可选字段必须与后端可空性一致，禁止为方便页面而随意设为可选。
+3. 分别创建 Input DTO 和 Result DTO。逐字段核对 JSON 属性能否省略、值能否为 `null`。允许省略时使用 `?`，允许显式空值时使用 `| null`，两者可以组合。请求核对绑定、默认值和校验规则，响应核对序列化配置与实际 JSON。
 4. 创建静态 Service 方法并显式声明 `Promise<T>`；路径参数使用 `encodeURIComponent()`。
 5. 更新 `src/apiServices/index.ts`，同时导出 Service 与 `type`。
 6. 搜索调用方，确认响应没有被多解包一层，分页字段名称和页码起点一致。

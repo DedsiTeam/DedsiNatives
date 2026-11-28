@@ -68,7 +68,7 @@ bun dev       # 或 npm run dev
 
 #### 静态原型评审
 
-在 Codex 中要求制作静态原型后，主 Agent 调用 `prototype` 将页面写入正式前端目录。原型不调用后端，不使用 Mock 数据，可通过专用入口在本地预览。
+在 Codex 中要求制作静态原型后，新页面可放在尚未注册的正式页面目录。已有页面的改版使用独立预览组件，仅由原型入口加载。两种原型均可在本地评审。
 
 ```bash
 cd src/react-admin
@@ -83,7 +83,7 @@ bun run dev:prototype
 
 - 讨论产品方案时，`product_manager` 只读调研，给出预期行为、方案取舍和验收示例。需要保存需求时，由主 Agent 写入本地需求文件。
 - 提炼领域模型时，`ddd_domain_modeler` 按模块记录聚合边界、业务规则和成功、失败用例。
-- 实施功能时，`product_engineering_manager` 先核对现有入口和最小改动，再按需派给 `backend`、`frontend`，跟进联调和验收。用户明确要求原型时，主 Agent 调用 `prototype`，将批准的页面交给产研经理安排前端接入。
+- 范围明确的小改动由主 Agent 直接完成并验证，也可直派 `frontend` 或 `backend`。跨端契约、多角色依赖或复杂联调可由 `product_engineering_manager` 协调。用户要求原型时调用 `prototype`，待用户要求正式实施后接入已批准的设计。
 
 业务时间从写入、存储到显示统一为北京时间，API 使用 `yyyy-MM-dd HH:mm:ss.FFFFFFF`。前端可运行 `bun run build` 和 `bun run lint` 验证。
 

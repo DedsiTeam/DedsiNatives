@@ -10,18 +10,17 @@
 This repo is indexed in `.trail/cache/`: small linked markdown nodes that explain each
 system and carry exact file:line spans, kept in sync with the code through git.
 
-For ANY task here — understanding how something works, finding where code lives,
-or scoping a change — get context from the graph before grepping or opening
-source files. Re-ask freely (it's cheap) and reuse literal identifiers you
-already have (symbol, error string, file name) as the query. New to this repo?
+Start with the graph when locating code, tracing callers, or scoping a code
+change. For prompts, Markdown, TOML and other configuration, open the known
+file directly or use `rg --hidden` to locate it. New to this repo?
 Run `trail map` first — a token-budgeted orientation (dir clusters, hubs,
 hotspots), no LLM, no key.
 
 - Run `trail ask "<your question>" --source` → ranked nodes with the relevant
   code spans inlined (each hit's ≤8-line crux by default; `--full` for whole
-  definitions when the crux isn't enough). Match the tool to the task shape:
-  for understanding or editing, the top node IS the answer — cite its
-  `covers:` file:line spans and edit straight from `--source`. For
+  definitions when the crux isn't enough). Check that the ranked source span
+  addresses the question. If the results are unrelated or omit the relevant
+  files, switch to a targeted file or text search and verify the source. For
   exhaustive tasks ("every occurrence / every caller of this pattern"), ranked
   results are top-N, not complete — run `trail grep "<literal>"` instead
   (exhaustive over indexed files, grouped by enclosing symbol), falling back
@@ -37,10 +36,8 @@ hotspots), no LLM, no key.
   hits carry `[scope/]` labels naming which one they're from. Narrow with
   `trail ask "<task>" --in <scope>/` once you know where you're working.
 
-If a returned span is truncated ("+N more lines"), open the file at that exact
-range before finalizing. Only open source files when a node genuinely lacks a
-needed detail, and then at the exact file:line the node points to — never
-re-read whole files.
+When a relevant span is truncated ("+N more lines"), open the indicated range
+and enough surrounding context to verify the behavior.
 
 After big code changes, refresh the graph with `trail build` (deterministic,
 no API key, $0).
